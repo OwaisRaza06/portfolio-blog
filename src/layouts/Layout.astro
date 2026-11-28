@@ -1,23 +1,57 @@
+---
+import Sidebar from '../components/Sidebar.astro';
+import BlobCursor from '../components/BlobCursor';
+import '../styles/index.css';
+
+interface Props {
+  title: string;
+  activePage: 'home' | 'projects' | 'blogs' | 'workspace';
+}
+
+const { title, activePage } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('owais-portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="home">
+      <Sidebar activePage={activePage} />
+      <main id="main">
+        <div id="main-content">
+          <slot />
+        </div>
+      </main>
+    </div>
+    <BlobCursor
+      client:media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+      material="chrome"
+      color="#9ea5b2"
+      size={50}
+      morph={0.08}
+      morphSpeed={0.25}
+      depth={0.8}
+      trail={10}
+      lag={0.42}
+      goo={0.8}
+      stretch={0.38}
+      wobble={0.3}
+      splash={false}
+      shine={0.95}
+      hideCursor={true}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, pointerEvents: 'none' }}
+    />
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
