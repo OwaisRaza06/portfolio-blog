@@ -6,6 +6,9 @@ interface Props {
 }
 
 const { activePage } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <aside id="sidebar" aria-label="Site navigation">
@@ -22,10 +25,10 @@ const { activePage } = Astro.props;
   <div id="sidebar-menu">
     <nav id="side-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="/" aria-current={activePage === 'home' ? 'page' : undefined}>home</a></li>
-        <li><a href="/projects" aria-current={activePage === 'projects' ? 'page' : undefined}>projects</a></li>
-        <li><a href="/blogs" aria-current={activePage === 'blogs' ? 'page' : undefined}>blogs</a></li>
-        <li><a href="/workspace" aria-current={activePage === 'workspace' ? 'page' : undefined}>workspace</a></li>
+        <li><a href={baseUrl} aria-current={activePage === 'home' ? 'page' : undefined}>home</a></li>
+        <li><a href={`${baseUrl}projects/`} aria-current={activePage === 'projects' ? 'page' : undefined}>projects</a></li>
+        <li><a href={`${baseUrl}blogs/`} aria-current={activePage === 'blogs' ? 'page' : undefined}>blogs</a></li>
+        <li><a href={`${baseUrl}workspace/`} aria-current={activePage === 'workspace' ? 'page' : undefined}>workspace</a></li>
       </ul>
     </nav>
 
@@ -48,7 +51,7 @@ const { activePage } = Astro.props;
     </div>
 
     <div id="site-actions" aria-label="Site options">
-      <a class="site-action rss-action" href="/rss.xml" aria-label="Follow via RSS">
+      <a class="site-action rss-action" href={`${baseUrl}rss.xml`} aria-label="Follow via RSS">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 5a15 15 0 0 1 15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span>Follow via RSS</span>
       </a>

@@ -10,7 +10,8 @@ import remarkMath from 'remark-math';
 // https://astro.build/config
 export default defineConfig({
   // TODO: Replace this with the production URL once the site is deployed.
-  site: 'https://owaisraza06.github.io/portfolio-blog/',
+  site: 'https://owaisraza06.github.io',
+  base: '/portfolio-blog',
   integrations: [
     react(),
     mdx({
