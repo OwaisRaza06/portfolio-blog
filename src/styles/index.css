@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap');
-
   body {
     margin: 0;
   }
@@ -56,6 +55,19 @@
     line-height: 1.5;
   }
 
+  #home.reading-layout {
+    justify-content: center;
+  }
+
+  #home.reading-layout #main {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  #home.reading-layout #main-content {
+    margin-inline: auto;
+  }
+
   #main-top-right-anim {
     position: absolute;
     top: 2.5rem;
@@ -97,7 +109,7 @@
 
   .artwork-frame {
     position: relative;
-    aspect-ratio: 0.9;
+    aspect-ratio: 0.7;
     overflow: hidden;
     background: transparent;
   }

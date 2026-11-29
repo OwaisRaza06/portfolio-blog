@@ -27,9 +27,9 @@ Personal portfolio, blog, and knowledge-dump site for Owais Raza. The intended v
 
 - **Stack:** Astro 7.4.13, static HTML/CSS, ES modules, strict TypeScript configuration.
 - **Runtime:** Node `>=22.23.4`; dependencies are locked with npm lockfile version 3.
-- **Configured:** React integration for hydrated React components, plus a static RSS endpoint.
-- **Not configured:** Tailwind integration, content collections, adapters, middleware, tests, linting, or formatting.
-- **Routing:** file-based routes in `src/pages/`; there are no dynamic routes or middleware.
+- **Configured:** React and MDX integrations, a Markdown/MDX content collection with KaTeX math, and a static RSS endpoint.
+- **Not configured:** Tailwind integration, adapters, middleware, tests, linting, or formatting.
+- **Routing:** file-based routes in `src/pages/`, including static blog routes generated from content; there is no middleware.
 
 ## Commands
 
@@ -53,7 +53,7 @@ Run from the repository root:
 | `README.md` | Original Astro Basics onboarding and generic commands. Its tree is stale: it omits the custom routes and newer assets. |
 | `package.json` | Package metadata, Node requirement, Astro dependency, and `dev`, `build`, `preview`, `astro` scripts. |
 | `package-lock.json` | Reproducible npm dependency graph; Astro resolves to 7.4.13. Do not hand-edit. |
-| `astro.config.mjs` | Checked Astro config using `defineConfig({})`; all settings are defaults. |
+| `astro.config.mjs` | Astro config for React and MDX; MDX uses remark-math and rehype-katex through the Unified processor. |
 | `tsconfig.json` | Extends Astro's strict preset, includes generated types and all files, excludes `dist/`. |
 | `.gitignore` | Ignores builds, `.astro/`, dependencies, logs, local env files, and editor/OS artifacts. |
 | `.vscode/extensions.json` | Recommends the official Astro VS Code extension. |
@@ -64,14 +64,18 @@ Run from the repository root:
 | Path | Role |
 | --- | --- |
 | `src/pages/index.astro` | `/`: portfolio homepage content wrapped in the shared layout; includes about text and placeholder blog, project, and paper sections. |
-| `src/pages/blogs.astro` | `/blogs`: placeholder Blogs page using the shared layout and active navigation state. |
+| `src/pages/blogs.astro` | `/blogs`: lists published MDX posts newest first, with title, summary, date, and article link. |
+| `src/pages/blogs/[slug].astro` | `/blogs/<slug>/`: centered long-form article page generated from published blog entries without the sidebar. |
 | `src/pages/projects.astro` | `/projects`: placeholder Projects page using the shared layout and active navigation state. |
 | `src/pages/workspace.astro` | `/workspace`: “My Workspace - Coming Soon” page using the shared layout and active navigation state. |
 | `src/pages/anime.astro` | `/anime`: standalone “my anime” heading page; it does not use the shared site layout. |
-| `src/pages/rss.xml.js` | `/rss.xml`: static RSS feed endpoint, currently with no post items. |
-| `src/layouts/Layout.astro` | Shared HTML shell for the homepage and main pages; imports site styles, sets page title and viewport metadata, renders the sidebar and page slot, and mounts the desktop BlobCursor. |
+| `src/pages/rss.xml.js` | `/rss.xml`: RSS feed generated from published blog entries. |
+| `src/content.config.ts` | Defines the `blogs` content collection and validates MDX post frontmatter. |
+| `src/content/blogs/` | Blog source directory; add one `.mdx` file per post. `_template.mdx` is a hidden draft and `README.md` explains authoring. |
+| `src/layouts/Layout.astro` | Shared HTML shell for the homepage and main pages; sets page title/optional description and viewport metadata, renders an optional sidebar and page slot, and mounts the desktop BlobCursor. |
 | `src/components/Sidebar.astro` | Shared profile, navigation, social links, RSS link, theme toggle, and responsive mobile menu; receives the active page as a prop. |
 | `src/components/BlobCursor.tsx` | React Bits Three.js liquid-metal cursor, hydrated for fine pointers when reduced motion is not requested. |
+| `src/components/HalftoneReveal.tsx` | Interactive WebGL halftone image used beside the homepage introduction. |
 | `src/components/Welcome.astro` | Unused, self-contained Astro 7 welcome/news component with external links, starter styling, and responsive rules. Safe to remove only with its exclusive assets. |
 
 The homepage, blogs, projects, and workspace pages use `Layout.astro` and the shared `Sidebar.astro`. The anime page remains separate. Global styles are imported by the shared layout.
@@ -93,8 +97,18 @@ Imported `src/assets/` files are processed by Astro and rendered via their `.src
 | Path | Role |
 | --- | --- |
 | `src/styles/index.css` | Global site layout, shared sidebar, theme, and responsive navigation styles; imported by `Layout.astro`. |
+| `src/styles/blogs.css` | Responsive blog index and centered article reading styles. |
 | `src/styles/BlobCursor.css` | Canvas sizing and overlay positioning for `BlobCursor.tsx`. |
+| `src/styles/HalftoneReveal.css` | Canvas sizing for `HalftoneReveal.tsx`. |
 | `src/styles/DitherVeil.css` | Styles for the unused DitherVeil React component. |
+
+### Blog authoring
+
+- Add posts as `.mdx` files under `src/content/blogs/`; the filename becomes the URL slug.
+- Required frontmatter: `title`, `description`, and `pubDate`. Optional fields: `updatedDate`, `tags`, and `draft`.
+- Posts marked `draft: true` are excluded from the listing, generated pages, and RSS. Omit `draft` or set it to `false` to publish.
+- Use `$...$` for inline math and `$$...$$` for display equations. Store images with the post and reference them with relative Markdown image paths.
+- A push to GitHub Pages rebuilds the collection and publishes new entries.
 
 ### Generated files
 

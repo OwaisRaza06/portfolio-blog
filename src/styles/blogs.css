@@ -1,0 +1,298 @@
+.blog-index {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  padding-top: clamp(1rem, 5vh, 3.5rem);
+}
+
+.blog-index-header {
+  max-width: 52rem;
+  margin-bottom: clamp(2.25rem, 6vw, 4rem);
+}
+
+.blog-eyebrow {
+  margin-bottom: 0.65rem;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.blog-index-header h1 {
+  margin-bottom: 0.55rem;
+  font-size: clamp(2.25rem, 5vw, 3.3rem);
+  line-height: 1.08;
+}
+
+.blog-index-intro {
+  max-width: 42rem;
+  margin-bottom: 0;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.blog-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-list-item {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.blog-card {
+  position: relative;
+  display: block;
+  padding: clamp(1.6rem, 4vw, 2.5rem) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-card h2 {
+  max-width: 46rem;
+  margin: 0 3rem 0.55rem 0;
+  font-size: clamp(1.55rem, 3.4vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  transition: color 160ms ease;
+}
+
+.blog-card-description {
+  max-width: 48rem;
+  margin: 0 2.75rem 1.5rem 0;
+  color: color-mix(in srgb, currentColor 74%, transparent);
+  font-size: clamp(1rem, 1.9vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: color-mix(in srgb, currentColor 68%, transparent);
+  font-size: 0.9rem;
+}
+
+.blog-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: #9ea5b2;
+  font-size: 1.5rem;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.blog-card:hover h2,
+.blog-card:focus-visible h2 {
+  color: #9ea5b2;
+}
+
+.blog-card:hover .blog-card-arrow,
+.blog-card:focus-visible .blog-card-arrow {
+  background: color-mix(in srgb, #9ea5b2 12%, transparent);
+  transform: translate(2px, -2px);
+}
+
+.blog-card:focus-visible,
+.blog-back-link:focus-visible {
+  outline: 2px solid #9ea5b2;
+  outline-offset: 0.35rem;
+}
+
+.blog-empty {
+  padding: 1.5rem 0;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.blog-post-shell {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding-block: clamp(0.5rem, 4vh, 2.5rem) 5rem;
+}
+
+.blog-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: clamp(2.5rem, 7vw, 5rem);
+  color: color-mix(in srgb, currentColor 72%, transparent);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.blog-back-link:hover {
+  color: #9ea5b2;
+}
+
+.blog-back-link span {
+  color: #9ea5b2;
+  font-size: 1.2rem;
+}
+
+.blog-post-header {
+  margin-bottom: clamp(2.5rem, 7vw, 4rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.blog-post-header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.blog-post-description {
+  margin: 0 0 1.5rem;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  line-height: 1.55;
+}
+
+.blog-post-date {
+  margin: 0;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  font-size: 0.9rem;
+}
+
+.blog-post-content {
+  font-size: clamp(1.05rem, 1.8vw, 1.16rem);
+  line-height: 1.85;
+}
+
+.blog-post-content > :first-child {
+  margin-top: 0;
+}
+
+.blog-post-content h2,
+.blog-post-content h3,
+.blog-post-content h4 {
+  margin: 2.7em 0 0.75em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.blog-post-content p,
+.blog-post-content ul,
+.blog-post-content ol,
+.blog-post-content blockquote {
+  margin-block: 1.35em;
+}
+
+.blog-post-content li + li {
+  margin-top: 0.45em;
+}
+
+.blog-post-content a {
+  color: inherit;
+  text-decoration-color: #9ea5b2;
+  text-underline-offset: 0.2em;
+}
+
+.blog-post-content a:hover {
+  color: #9ea5b2;
+}
+
+.blog-post-content blockquote {
+  margin-inline: 0;
+  padding: 0.15rem 0 0.15rem 1.25rem;
+  border-left: 2px solid #9ea5b2;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
+
+.blog-post-content img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 2rem auto;
+  border-radius: 0.45rem;
+}
+
+.blog-post-content pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--main-foreground) 6%, var(--main-background));
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.blog-post-content code {
+  font-size: 0.88em;
+}
+
+.blog-post-content :not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--main-foreground) 8%, var(--main-background));
+}
+
+.blog-post-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.blog-post-content th,
+.blog-post-content td {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  text-align: left;
+}
+
+.blog-post-content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .blog-index {
+    padding-top: 0;
+  }
+
+  .blog-card h2 {
+    margin-right: 2rem;
+  }
+
+  .blog-card-description {
+    margin-right: 0;
+  }
+
+  .blog-post-shell {
+    padding-bottom: 3rem;
+  }
+
+  .blog-post-content .katex-display {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-card h2,
+  .blog-card-arrow,
+  .blog-back-link {
+    transition: none;
+  }
+}

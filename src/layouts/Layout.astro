@@ -5,10 +5,12 @@ import '../styles/index.css';
 
 interface Props {
   title: string;
+  description?: string;
   activePage: 'home' | 'projects' | 'blogs' | 'workspace';
+  showSidebar?: boolean;
 }
 
-const { title, activePage } = Astro.props;
+const { title, description, activePage, showSidebar = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,6 +19,7 @@ const { title, activePage } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
     <script is:inline>
       try {
         const savedTheme = localStorage.getItem('owais-portfolio-theme');
@@ -27,8 +30,8 @@ const { title, activePage } = Astro.props;
     </script>
   </head>
   <body>
-    <div id="home">
-      <Sidebar activePage={activePage} />
+    <div id="home" class:list={{ 'reading-layout': !showSidebar }}>
+      {showSidebar && <Sidebar activePage={activePage} />}
       <main id="main">
         <div id="main-content">
           <slot />
@@ -39,7 +42,7 @@ const { title, activePage } = Astro.props;
       client:media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
       material="chrome"
       color="#9ea5b2"
-      size={50}
+      size={25}
       morph={0.08}
       morphSpeed={0.25}
       depth={0.8}

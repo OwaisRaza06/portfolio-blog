@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HalftoneReveal from '../components/HalftoneReveal';
+import artimage from '../assets/neongenesis.png'
 ---
 
 <Layout title="Owais Raza — Portfolio" activePage="home">
@@ -16,7 +17,7 @@ import HalftoneReveal from '../components/HalftoneReveal';
     <figure class="about-artwork">
       <div class="artwork-frame">
         <HalftoneReveal
-          src="https://images.unsplash.com/vector-1777516302924-a8950bb60157?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+          src={artimage.src}
           fit='contain'
           client:only="react"
           mode="duotone"
