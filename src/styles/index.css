@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+AU+SA:wght@100..400&display=swap');
   body {
     margin: 0;
   }
@@ -23,6 +25,10 @@
     background-color: var(--main-background);
     font-family: "Agrave Pro", cursive;
     font-size: 0.9375rem;
+  }
+
+  h1 {
+    font-family: "Playwrite AU SA", "Agrave Pro", cursive;
   }
 
   #sidebar {
