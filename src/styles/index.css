@@ -80,6 +80,21 @@
     line-height: 1.5;
   }
 
+  #main-content:has(.snake-arcade-slot) {
+    --arcade-lane-width: clamp(350px, 34vw, 490px);
+    --arcade-top-offset: clamp(2.5rem, 5vh, 4rem);
+    max-width: 1400px;
+    padding-right: var(--arcade-lane-width);
+  }
+
+  .snake-arcade-slot {
+    position: absolute;
+    top: var(--arcade-top-offset);
+    right: 0;
+    width: min(100%, calc(var(--arcade-lane-width) - 2rem));
+    margin: 0;
+  }
+
   /* Artwork keeps a separate right-side lane when enabled:
   #main-content:has(.portfolio-artwork) {
     padding-right: var(--artwork-lane-width);
@@ -452,6 +467,19 @@
 
   .sidebar-menu.is-open + #site-actions,
   #site-actions:focus-within { z-index: 12; }
+
+  @media (max-width: 1100px) {
+    #main-content:has(.snake-arcade-slot) {
+      max-width: 1100px;
+      padding-right: 0;
+    }
+
+    .snake-arcade-slot {
+      position: static;
+      width: min(100%, 420px);
+      margin: 2.5rem auto;
+    }
+  }
 
   /* @media (max-width: 1100px) {
     #main-content:has(.portfolio-artwork) {

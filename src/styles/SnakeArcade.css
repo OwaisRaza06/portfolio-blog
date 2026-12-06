@@ -1,0 +1,448 @@
+.snake-arcade {
+  --shell-cream: #eee8d8;
+  --shell-highlight: #fbf7e9;
+  --shell-shadow: #c8beaa;
+  --screen-bezel: #b8b6b1;
+  --label-blue: #505b88;
+  position: relative;
+  width: min(100%, clamp(270px, 24vw, 310px));
+  margin-left: auto;
+  box-sizing: border-box;
+  padding: 0.65rem 0.7rem 0.55rem;
+  overflow: hidden;
+  border: 1px solid #c2b9a5;
+  border-radius: 1.15rem 1.15rem 4.6rem 1.15rem;
+  background: linear-gradient(135deg, #f7f2e5 0%, var(--shell-cream) 48%, #e2dac8 100%);
+  box-shadow:
+    inset 0 1px 0 var(--shell-highlight),
+    inset 1px 0 0 rgba(255, 255, 255, 0.5),
+    inset -5px -7px 12px rgba(123, 111, 88, 0.15),
+    0 1rem 1.8rem rgba(0, 0, 0, 0.25),
+    0 0.25rem 0 #b4aa96;
+  color: #454b67;
+  font-family: 'Courier New', Courier, monospace;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.snake-arcade:focus-visible {
+  outline: 3px solid #a8c2d5;
+  outline-offset: 5px;
+}
+
+.arcade-top-edge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 1.25rem;
+  margin-bottom: 0.25rem;
+  padding: 0 0.4rem 0.35rem;
+  border-bottom: 1px solid rgba(139, 128, 106, 0.22);
+}
+
+.arcade-power-label {
+  color: #797665;
+  font-size: 0.42rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.arcade-power-track {
+  position: relative;
+  width: 2.2rem;
+  height: 0.48rem;
+  border: 1px solid #b7ae9b;
+  border-radius: 999px;
+  background: linear-gradient(#d5cdbb, #f5efdf);
+  box-shadow: inset 0 1px 2px rgba(81, 73, 58, 0.25);
+}
+
+.arcade-power-track i {
+  position: absolute;
+  top: 0.02rem;
+  left: 0.12rem;
+  width: 0.7rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(#a29b89, #d8d0bd);
+  box-shadow: 0 1px 1px rgba(59, 54, 45, 0.3);
+}
+
+.arcade-top-groove {
+  position: absolute;
+  right: 0.35rem;
+  width: 1.25rem;
+  height: 1px;
+  border-radius: 2px;
+  background: #c8bfad;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.arcade-top-groove-one { top: 0.34rem; }
+.arcade-top-groove-two { top: 0.6rem; width: 0.9rem; }
+
+.arcade-bezel {
+  padding: 0.6rem 0.65rem 0.5rem;
+  border: 1px solid #999792;
+  border-radius: 1rem 1rem 1.45rem 1.45rem;
+  background: linear-gradient(145deg, #c8c6c0, #aaa9a5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -2px 3px rgba(91, 89, 82, 0.18),
+    0 2px 2px rgba(105, 99, 85, 0.12);
+}
+
+.arcade-screen-topline,
+.arcade-screen-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.2rem;
+  padding: 0 0.15rem 0.35rem;
+  color: #47534d;
+  font-size: clamp(0.5rem, 1.8vw, 0.6rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.arcade-screen-topline b {
+  color: #263a2f;
+  font-weight: 700;
+}
+
+.arcade-screen {
+  position: relative;
+  overflow: hidden;
+  border: 5px solid #303431;
+  border-radius: 0.2rem;
+  background: #8bac0f;
+  box-shadow:
+    0 0 0 1px #777871,
+    inset 0 0 0 2px rgba(22, 35, 26, 0.45),
+    inset 0 0 1rem rgba(27, 43, 30, 0.18);
+}
+
+.arcade-screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+.arcade-screen-message {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  left: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.38rem 0.4rem;
+  border: 1px solid rgba(37, 61, 36, 0.62);
+  background: rgba(157, 185, 75, 0.9);
+  color: #243c29;
+  font-size: clamp(0.58rem, 2.2vw, 0.72rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-shadow: 1px 1px rgba(231, 245, 171, 0.5);
+}
+
+.arcade-screen-message-attract > span {
+  animation: arcade-prompt 1.8s steps(2, end) infinite;
+}
+
+.arcade-screen-message small {
+  color: #344c35;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+}
+
+.arcade-screen-footer {
+  min-height: auto;
+  padding: 0.38rem 0.1rem 0;
+  color: #48534b;
+  font-size: 0.47rem;
+}
+
+.arcade-screen-footer span:first-child {
+  color: #516b45;
+}
+
+.arcade-control-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.55rem;
+  padding: 0.7rem 0.4rem 0.3rem;
+}
+
+.arcade-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1.65rem);
+  grid-template-rows: repeat(3, 1.65rem);
+  align-items: center;
+  justify-items: center;
+  gap: 0;
+  filter: drop-shadow(0 2px 1px rgba(77, 71, 58, 0.4));
+}
+
+.arcade-dpad button {
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  border: 1px solid #0d0e0d;
+  border-radius: 0.2rem;
+  background: linear-gradient(145deg, #353735, #171918 72%);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.12), inset -1px -1px 1px rgba(0, 0, 0, 0.65);
+  color: #b8b9b1;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.arcade-dpad [aria-label='Move up'] { border-radius: 0.28rem 0.28rem 0.1rem 0.1rem; }
+.arcade-dpad [aria-label='Move down'] { border-radius: 0.1rem 0.1rem 0.28rem 0.28rem; }
+.arcade-dpad [aria-label='Move left'] { border-radius: 0.28rem 0.1rem 0.1rem 0.28rem; }
+.arcade-dpad [aria-label='Move right'] { border-radius: 0.1rem 0.28rem 0.28rem 0.1rem; }
+
+.arcade-dpad button:hover,
+.arcade-dpad button:focus-visible {
+  background: linear-gradient(145deg, #4a4d49, #242624 72%);
+  color: #fff;
+}
+
+.arcade-dpad button:active {
+  transform: translateY(1px);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.arcade-dpad-spacer,
+.arcade-dpad-center {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.arcade-dpad-center {
+  z-index: 1;
+  border: 1px solid #111211;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3b3d3a, #181a19 70%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 1px 1px rgba(0, 0, 0, 0.4);
+  color: #777a74;
+  font-size: 0.55rem;
+}
+
+.arcade-face-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.1rem 0.05rem 0.7rem;
+  transform: rotate(-19deg);
+}
+
+.arcade-face-button-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.arcade-face-button {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0;
+  border: 1px solid #741d3e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #df527d 0%, #b52858 55%, #812042 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 216, 225, 0.5),
+    inset 0 -3px 4px rgba(75, 12, 35, 0.38),
+    0 3px 0 #a99f8e,
+    0 4px 4px rgba(52, 44, 34, 0.3);
+  color: transparent;
+  font-size: 0;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.arcade-face-button:hover,
+.arcade-face-button:focus-visible {
+  filter: brightness(1.1);
+  outline: 2px solid #726d82;
+  outline-offset: 3px;
+}
+
+.arcade-face-button:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(75, 12, 35, 0.42), 0 1px 0 #a99f8e;
+}
+
+.arcade-face-button-wrap > span {
+  color: var(--label-blue);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.arcade-lower-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.55rem;
+  padding: 0.25rem 0.2rem 0.4rem;
+}
+
+.arcade-system-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--label-blue);
+  font: inherit;
+  cursor: default;
+}
+
+button.arcade-system-button {
+  cursor: pointer;
+}
+
+.arcade-system-button i {
+  display: block;
+  width: 2.55rem;
+  height: 0.62rem;
+  border: 1px solid #aaa394;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8f3e6, #c9c2b2);
+  box-shadow: inset 0 1px 2px rgba(66, 61, 50, 0.25), 0 1px 1px rgba(255, 255, 255, 0.7);
+  transform: rotate(-17deg);
+}
+
+.arcade-system-button span {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.49rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.arcade-start-button:hover i,
+.arcade-start-button:focus-visible i {
+  background: linear-gradient(180deg, #fffaf0, #d5cebE);
+}
+
+.arcade-start-button:active i {
+  box-shadow: inset 0 2px 3px rgba(66, 61, 50, 0.35);
+  transform: rotate(-17deg) translateY(1px);
+}
+
+.arcade-speaker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  width: 5.4rem;
+  height: 2.3rem;
+  margin-right: 0.3rem;
+  transform: rotate(-25deg);
+}
+
+.arcade-speaker i {
+  display: block;
+  width: 0.22rem;
+  height: 1.1rem;
+  border: 1px solid #c6bdab;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b2a994, #faf5e8 55%, #d5cbb8);
+  box-shadow: inset 0 1px 2px rgba(94, 83, 63, 0.5), 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.arcade-speaker i:nth-child(1),
+.arcade-speaker i:nth-child(7) { height: 0.75rem; }
+.arcade-speaker i:nth-child(2),
+.arcade-speaker i:nth-child(6) { height: 0.95rem; }
+.arcade-speaker i:nth-child(3),
+.arcade-speaker i:nth-child(5) { height: 1.15rem; }
+.arcade-speaker i:nth-child(4) { height: 1.35rem; }
+
+.arcade-base-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.2rem 0.05rem;
+  border-top: 1px solid rgba(152, 141, 119, 0.28);
+  color: #78786f;
+  font-size: 0.42rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.arcade-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes arcade-prompt {
+  50% { opacity: 0.42; }
+}
+
+@media (max-width: 420px) {
+  .snake-arcade {
+    padding: 0.55rem 0.5rem 0.5rem;
+    border-radius: 1rem 1rem 3.6rem 1rem;
+  }
+
+  .arcade-dpad {
+    grid-template-columns: repeat(3, 2.4rem);
+    grid-template-rows: repeat(3, 2.4rem);
+  }
+
+  .arcade-dpad button,
+  .arcade-dpad-spacer,
+  .arcade-dpad-center {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .arcade-face-button {
+    width: 2.65rem;
+    height: 2.65rem;
+  }
+
+  .arcade-face-controls { gap: 0.4rem; }
+  .arcade-speaker { width: 4.2rem; gap: 0.2rem; }
+}
+
+@media (max-width: 1100px) {
+  .snake-arcade {
+    width: min(100%, 340px);
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-screen-message-attract > span {
+    animation: none;
+  }
+}
