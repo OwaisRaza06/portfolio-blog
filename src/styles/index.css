@@ -24,7 +24,7 @@
     overflow: hidden;
     background-color: var(--main-background);
     font-family: "Agrave Pro", cursive;
-    font-size: 0.9375rem;
+    font-size: 0.9475rem;
   }
 
   h1 {
@@ -126,6 +126,13 @@
   .paragraphs p {
     max-width: 70ch;
     margin-bottom: 0.9rem;
+  }
+
+  .imp {
+    font-family: "Playwrite AU SA", "Agrave Pro", cursive;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #a8c2d5;
   }
 
   /* Homepage artwork styles, retained for later:
