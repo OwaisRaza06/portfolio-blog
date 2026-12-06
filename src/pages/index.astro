@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import HalftoneReveal from '../components/HalftoneReveal';
-import artimage from '../assets/neongenesis.png'
+// Kept for when the homepage artwork is re-enabled.
+// import HalftoneReveal from '../components/HalftoneReveal';
+// import artimage from '../assets/neongenesis.png'
 
 const recentBlogs = (await getCollection('blogs', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -17,9 +18,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     <div class="about-copy">
       <h1>💬 About me</h1>
       <div class="paragraphs">
-        <p>hi, I am a last year undergrad student studing computer science :).</p>
-        <p>I have been working with LLMs, Computer vision and harness engineering. Recently I worked on <b>"Malware Detection using DNA like sequences and attention mechanisms"</b> and actively working on my FYP <b>"Arcana: Cross layer LLM Observility Experiment"</b>. I love playing games mostly story-mode. I am also building an emulator in Rust (hot take: rust is better than cpp).</p>
-        <p>I love watching anime too usually in my lesisure time though sometimes I binge watch.</p>
+        <p>Hey! I'm a final-year Computer Science undergraduate who enjoys building things and understanding how they work.</p>
+        <p>I've been exploring LLMs, computer vision, and AI harness engineering. Recently, I worked on Malware Detection using DNA-like Sequences and Attention Mechanisms, and I'm currently building Arcana, my FYP project focused on cross-layer observability and diagnostics for LLM systems.</p>
+        <p>Beyond the terminal, I'm usually playing story-driven games, watching anime, or working on side projects. Currently, I'm building an emulator in Rust (hot take: Rust > C++).</p>
       </div>
     </div>
   </section>
