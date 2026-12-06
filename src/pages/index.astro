@@ -1,59 +1,86 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import HalftoneReveal from '../components/HalftoneReveal';
 import artimage from '../assets/neongenesis.png'
+
+const recentBlogs = (await getCollection('blogs', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <Layout title="Owais Raza — Portfolio" activePage="home">
   <section id="about-us">
     <div class="about-copy">
-      <h1>about me</h1>
+      <h1>💬 About me</h1>
       <div class="paragraphs">
         <p>hi, I am a last year undergrad student studing computer science :).</p>
         <p>I have been working with LLMs, Computer vision and harness engineering. Recently I worked on <b>"Malware Detection using DNA like sequences and attention mechanisms"</b> and actively working on my FYP <b>"Arcana: Cross layer LLM Observility Experiment"</b>. I love playing games mostly story-mode. I am also building an emulator in Rust (hot take: rust is better than cpp).</p>
         <p>I love watching anime too usually in my lesisure time though sometimes I binge watch.</p>
       </div>
     </div>
-    <figure class="about-artwork">
-      <div class="artwork-frame">
-        <HalftoneReveal
-          src={artimage.src}
-          fit='contain'
-          client:only="react"
-          mode="duotone"
-          shape="dot"
-          cellSize={7}
-          angle={22}
-          inkColor="var(--artwork-ink)"
-          accentColor="var(--artwork-accent)"
-          paperColor="var(--main-background)"
-          revealRadius={120}
-          roughness={0.28}
-          misregistration={0.16}
-          softness={0.62}
-          linger={1.1}
-          style={{ width: '100%', height: '100%' }}
-        />
-      </div>
-      <!-- <figcaption>
-        <span>an image in motion</span>
-        <span class="artwork-hint"><span aria-hidden="true">↗</span> move to reveal</span>
-      </figcaption> -->
-    </figure>
   </section>
 
+  <!-- <figure class="portfolio-artwork" aria-label="Interactive halftone portrait">
+    <div class="artwork-frame">
+      <HalftoneReveal
+        src={artimage.src}
+        fit='contain'
+        client:only="react"
+        mode="duotone"
+        shape="dot"
+        cellSize={7}
+        angle={22}
+        inkColor="var(--artwork-ink)"
+        accentColor="var(--artwork-accent)"
+        paperColor="var(--main-background)"
+        revealRadius={120}
+        roughness={0.28}
+        misregistration={0.16}
+        softness={0.62}
+        linger={1.1}
+        style={{ width: '100%', height: '100%' }}
+      />
+    </div>
+  </figure> -->
+
   <section id="blogs">
-    <h1>blogs</h1>
-    <p>This section contains my blogs</p>
+    <h1>📃 Blogs</h1>
+    {recentBlogs.length > 0 ? (
+      <ol class="home-blog-list">
+        {recentBlogs.map((post) => (
+          <li class="home-blog-item">
+            <article>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  timeZone: 'UTC',
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </time>
+              <h2><a href={`${baseUrl}blogs/${post.id}/`}>{post.data.title}</a></h2>
+              <p>{post.data.description}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p>This section contains my blogs.</p>
+    )}
+    <a class="home-blog-more" href={`${baseUrl}blogs/`}>Read more <span aria-hidden="true">→</span></a>
   </section>
 
   <section id="projects">
-    <h1>my projects</h1>
+    <h1>🔬 My projects</h1>
     <p>This section contains projects I have worked on</p>
   </section>
 
   <section id="papers">
-    <h1>research papers I have Read</h1>
+    <h1>📑 Research papers I have read</h1>
     <p>Research paper I have read so far</p>
   </section>
 </Layout>

@@ -467,11 +467,11 @@ const BlobCursor = ({
       spray.material = ink ? sprayFlat : sprayPhysical;
       ground.material.opacity = 0.22;
       root.style.mixBlendMode = s.blend;
-      const parent = root.parentElement;
-      if (s.hideCursor && parent && !restoreCursor) {
-        parent.classList.add('blob-cursor-active');
+      const cursorHost = document.documentElement;
+      if (s.hideCursor && !restoreCursor) {
+        cursorHost.classList.add('blob-cursor-active');
         restoreCursor = () => {
-          parent.classList.remove('blob-cursor-active');
+          cursorHost.classList.remove('blob-cursor-active');
         };
       } else if (!s.hideCursor && restoreCursor) {
         restoreCursor();

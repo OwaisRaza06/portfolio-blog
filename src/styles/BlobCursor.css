@@ -5,8 +5,8 @@
   pointer-events: none;
 }
 
-.blob-cursor-active,
-.blob-cursor-active * {
+html.blob-cursor-active,
+html.blob-cursor-active * {
   cursor: none !important;
 }
 
